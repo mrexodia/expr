@@ -1,0 +1,15 @@
+# Reference: https://build-cpp.github.io/cmkr/cmake-toml
+[project]
+name = "expr"
+
+[target.expr]
+type = "interface"
+alias = "expr::expr"
+include-directories = ["include"]
+compile-features = ["cxx_std_17"]
+
+[target.test]
+type = "executable"
+condition = "root"
+sources = ["src/main.cpp"]
+link-libraries = ["expr::expr"]
